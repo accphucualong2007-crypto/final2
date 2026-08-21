@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin - SHOP VÕ PHỤC LT</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="admin-page">
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">LT</div><h1>ADMIN SHOP VÕ PHỤC LT</h1></div>
+  <div>
+    <a class="secondary" href="/">Trang bán hàng</a>
+    <button class="danger" onclick="logout()">Đăng xuất</button>
+  </div>
+</header>
+
+<main class="admin-main">
+  <section id="loginSection" class="admin-card">
+    <h2>Đăng nhập quản trị</h2>
+    <form id="loginForm">
+      <label>Tài khoản<input name="username" value="admin" required></label>
+      <label>Mật khẩu<input name="password" type="password" required></label>
+      <button class="primary full">Đăng nhập</button>
+    </form>
+    <p class="muted">Sau khi đăng nhập, bạn có thể đổi mật khẩu và cấu hình QR ngay tại đây.</p>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="admin-card">
+      <div class="section-head">
+        <h2>Thêm / sửa sản phẩm</h2>
+        <button class="secondary" onclick="resetForm()">Sản phẩm mới</button>
+      </div>
+      <form id="productForm">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <label>Tên sản phẩm<input name="name" required></label>
+          <label>Giá (VNĐ)<input name="price" type="number" min="0" required></label>
+          <label>Tồn kho<input name="stock" type="number" min="0" value="0"></label>
+          <label>Ảnh URL (tùy chọn)<input name="image_url" placeholder="https://..."></label>
+        </div>
+        <label>Mô tả<textarea name="description"></textarea></label>
+        <div class="form-grid">
+          <label>Size <input name="sizes" placeholder="S,M,L,XL"></label>
+          <label>Màu <input name="colors" placeholder="Trắng,Đỏ,Xanh"></label>
+        </div>
+        <div class="image-upload-box">
+          <label>📷 Tải ảnh từ máy tính<input id="productImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+          <div class="image-preview-wrap"><img id="productImagePreview" alt="Xem trước ảnh sản phẩm" class="image-preview hidden"></div>
+          <button type="button" id="removeProductImageBtn" class="danger hidden">Xóa ảnh đã tải</button>
+          <div class="muted">JPG, PNG, WEBP, GIF — tối đa 2 MB. Ảnh được lưu trong PostgreSQL để không mất khi server khởi động lại.</div>
+        </div>
+        <label class="check"><input name="active" type="checkbox" checked> Hiển thị sản phẩm</label>
+        <div class="row">
+          <button class="primary">Lưu sản phẩm</button>
+          <button type="button" class="secondary" onclick="resetForm()">Hủy</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="admin-card">
+      <div class="section-head">
+        <h2>💳 Cấu hình QR thanh toán</h2>
+        <button type="button" class="secondary" onclick="loadPaymentSettings()">Tải lại</button>
+      </div>
+      <form id="paymentSettingsForm">
+        <div class="form-grid">
+          <label>Tên shop<input name="shopName" required maxlength="200"></label>
+          <label>Mã ngân hàng<input name="bankCode" placeholder="MB, VCB, BIDV, ACB..." required maxlength="50"></label>
+          <label>Số tài khoản<input name="bankAccount" inputmode="numeric" pattern="[0-9]{4,30}" required maxlength="30"></label>
+          <label>Tên chủ tài khoản<input name="bankName" required maxlength="200"></label>
+        </div>
+        <p class="muted">Thông tin được lưu trong PostgreSQL, nên không mất khi server khởi động lại. QR của khách sẽ dùng cấu hình này.</p>
+        <div class="row">
+          <button class="primary" type="submit">Lưu cấu hình QR</button>
+          <span id="paymentSettingsStatus" class="muted"></span>
+        </div>
+      </form>
+    </div>
+
+    <div class="admin-card">
+      <div class="section-head">
+        <h2>Đổi mật khẩu admin</h2>
+      </div>
+      <form id="changePasswordForm">
+        <div class="form-grid">
+          <label>Mật khẩu hiện tại<input name="currentPassword" type="password" autocomplete="current-password" required></label>
+          <label>Mật khẩu mới<input name="newPassword" type="password" minlength="8" autocomplete="new-password" required></label>
+        </div>
+        <label>Nhập lại mật khẩu mới<input name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></label>
+        <p class="muted">Mật khẩu mới phải có ít nhất 8 ký tự.</p>
+        <button class="primary" type="submit">Đổi mật khẩu</button>
+      </form>
+    </div>
+
+    <div class="admin-card">
+      <h2>Quản lý sản phẩm</h2>
+      <div id="adminProducts"></div>
+    </div>
+
+    <div class="admin-card">
+      <div class="section-head"><h2>Đơn hàng</h2><button class="secondary" onclick="loadOrders()">Làm mới</button></div>
+      <div id="orders"></div>
+    </div>
+  </section>
+</main>
+
+<script src="/admin.js"></script>
+</body>
+</html>

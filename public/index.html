@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHOP VÕ PHỤC LT</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">LT</div>
+    <div>
+      <h1>SHOP VÕ PHỤC LT</h1>
+      <p>Võ phục • Phụ kiện • Đặt hàng online</p>
+    </div>
+  </div>
+  <button class="cart-btn" onclick="openCart()">🛒 Giỏ hàng <span id="cartCount">0</span></button>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <span class="badge">ĐẶT HÀNG 24/7</span>
+      <h2>Võ phục LT – Đặt hàng mọi lúc, mọi nơi</h2>
+      <a href="#products" class="primary">Xem sản phẩm</a>
+    </div>
+  </section>
+
+  <section id="track-order" class="section track-section">
+    <div class="track-card">
+      <div>
+        <span class="badge">TRA CỨU ĐƠN HÀNG</span>
+        <h2>Kiểm tra đơn hàng của bạn</h2>
+        <p>Nhập mã đơn hàng và số điện thoại đã dùng khi đặt hàng để xem trạng thái, sản phẩm và tổng tiền.</p>
+      </div>
+      <form id="lookupForm" class="lookup-form">
+        <label>Mã đơn hàng<input name="order_code" placeholder="Ví dụ: LT1A2B3C4D" required autocomplete="off"></label>
+        <label>Số điện thoại<input name="phone" type="tel" inputmode="tel" placeholder="09xxxxxxxx" required autocomplete="tel"></label>
+        <button class="primary full" type="submit">🔎 Tra cứu đơn hàng</button>
+      </form>
+      <div id="lookupResult" class="lookup-result hidden"></div>
+    </div>
+  </section>
+
+  <section id="products" class="section">
+    <div class="section-head">
+      <h2>Sản phẩm</h2>
+      <input id="search" type="search" placeholder="Tìm sản phẩm..." oninput="renderProducts()">
+    </div>
+    <div id="productGrid" class="grid"></div>
+  </section>
+</main>
+
+<div id="cartModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="close" onclick="closeCart()">×</button>
+    <h2>Giỏ hàng</h2>
+    <div id="cartItems"></div>
+    <div class="total-row"><span>Tổng cộng</span><strong id="cartTotal">0 ₫</strong></div>
+    <button class="primary full" onclick="openCheckout()">Đặt hàng</button>
+  </div>
+</div>
+
+<div id="checkoutModal" class="modal hidden">
+  <div class="modal-card checkout">
+    <button class="close" onclick="closeCheckout()">×</button>
+    <h2>Thông tin đặt hàng</h2>
+    <form id="checkoutForm">
+      <label>Họ và tên<input name="customer_name" required></label>
+      <label>Số điện thoại<input name="phone" required inputmode="tel"></label>
+      <label>Địa chỉ nhận hàng<textarea name="address" required></textarea></label>
+      <label>Ghi chú<textarea name="note" placeholder="Kích thước, yêu cầu giao hàng..."></textarea></label>
+      <div class="payment-box">
+        <b>Thanh toán QR</b>
+        <p>Quét QR sau khi tạo đơn. Nội dung chuyển khoản sẽ chứa mã đơn.</p>
+        <div id="qrPreview" class="qr-preview">QR sẽ hiện sau khi tạo đơn</div>
+      </div>
+      <button class="primary full" type="submit">Tạo đơn hàng</button>
+    </form>
+  </div>
+</div>
+
+<div id="successModal" class="modal hidden">
+  <div class="modal-card center">
+    <div class="success-icon">✓</div>
+    <h2>Đặt hàng thành công!</h2>
+    <p>Mã đơn: <strong id="successCode"></strong></p>
+    <p>Tổng tiền: <strong id="successTotal"></strong></p>
+    <div id="successQR"></div>
+    <p class="muted">Vui lòng quét QR để thanh toán. Sau khi chuyển khoản, gửi ảnh giao dịch cho shop nếu cần xác nhận nhanh.</p>
+    <button class="primary" onclick="closeSuccess()">Đóng</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 SHOP VÕ PHỤC LT • AN GIANG</p>
+  <a href="#track-order">Tra cứu đơn hàng</a> &nbsp; • &nbsp; <a href="/admin.html">Quản trị viên</a>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
